@@ -1,24 +1,16 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from schemas.products import Product
+from fastapi import APIRouter
+from app.schemas.products import Product
 
-app = FastAPI()
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["https://inventory-api-frontend-zeta.vercel.app/"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+router = APIRouter(prefix="/products", tags=["Products"])
 
 products = []
 
 # Get All Products
-@app.get("/products")
+@router.get("")
 def get_products():
     return products
 
-@app.post("/products")
+@router.post("")
 def create_product(product: Product):
     match product.category:
         case "Electronics" | "Clothing" | "Books":
@@ -26,14 +18,14 @@ def create_product(product: Product):
             return product
         case _:
             return {"error": "Invalid category. Must be Electronics, Clothing, or Books."}
-@app.get("/products/{product_id}")
+@router.get("/{product_id}")
 def search_product(product_id: int):
     for product in products:
         if product["id"] == product_id:
             return product
     return {"error": "Product not found"}
 
-@app.put("/products/{product_id}")
+@router.put("/{product_id}")
 def update_product(product_id: int, updated_product: Product):
     for product in products:
         if product["id"] == product_id:
@@ -43,7 +35,7 @@ def update_product(product_id: int, updated_product: Product):
             return product
     return {"error": "Product not found"}
 
-@app.delete("/products/{product_id}")
+@router.delete("/{product_id}")
 def delete_product(product_id: int):
     for product in products:
         if product["id"] == product_id:
