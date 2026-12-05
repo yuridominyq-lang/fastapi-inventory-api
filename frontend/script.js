@@ -17,7 +17,9 @@ form.addEventListener("submit", async (e) => {
         quantity,
     };
 
-    const response = await fetch("https://backend-bdc42c62.fastapicloud.dev/products", {
+    const API_URL = "https://backend-bdc42c62.fastapicloud.dev";
+
+    const response = await fetch(`${API_URL}/products`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
