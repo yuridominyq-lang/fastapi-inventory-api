@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  </head>
+  <body class = "container mt-5">
+    
+    <h2>Inventory Management</h2>
+
+    <form id="productForm">
+
+      <input 
+        type="number" 
+        name="id"
+        id="id" 
+        placeholder="Product ID"
+        class = "form-control mb-2" 
+        required
+      >
+
+      <select id="category" class="form-select mb-2" name="category" required>
+        <option value="">Select Category</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Books">Books</option>
+      </select>
+
+      <input 
+        type="text" 
+        name="name"
+        id="name" 
+        placeholder="Product Name"
+        class = "form-control mb-2" 
+        required
+      >
+
+      <input 
+        type="number" 
+        name="price"
+        id="price" 
+        placeholder="Price"
+        class = "form-control mb-2" 
+        required
+      >
+
+      <input 
+        type="number" 
+        name="quantity"
+        id="quantity" 
+        placeholder="Quantity"
+        class = "form-control mb-2" 
+        required
+      >
+      
+      <button type="submit" class="btn btn-primary">Add Product</button>
+    </form>
+    <script src="script.js"></script>
+  </body>
+</html>
