@@ -29,9 +29,9 @@ The project focuses on building a RESTful API using **Python and FastAPI**, with
 
 ## Live Demo
 
-- **Frontend:** [Your frontend URL]
-- **Backend API:** [Your backend URL]
-- **API Documentation:** [Your backend URL]/docs
+- **Frontend:** https://inventory-api-frontend-zeta.vercel.app
+- **Backend API:** https://backend-bdc42c62.fastapicloud.dev
+- **API Documentation:** https://backend-bdc42c62.fastapicloud.dev/docs
 
 ## Project Structure
 
