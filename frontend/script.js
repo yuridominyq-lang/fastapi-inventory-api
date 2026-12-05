@@ -17,7 +17,7 @@ form.addEventListener("submit", async (e) => {
         quantity,
     };
 
-    const response = await fetch("http://127.0.0.1:8000/products", {
+    const response = await fetch("/products", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
